@@ -945,7 +945,10 @@ function setupRequiredMarks() {
     queued = true;
     queueMicrotask(() => { queued = false; markRequiredFields(); });
   };
-  new MutationObserver(update).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['required','disabled']});
+  // Els resultats dels cercadors (.gr-sd-results de Gestorant) canvien a cada tecla i no porten camps obligatoris:
+  // no cal tornar a mirar tota la pàgina (amb molts albarans per revisar, milers de camps) per a cada lletra.
+  const inResults = node => (node.nodeType === 1 ? node : node.parentElement)?.closest?.('.gr-sd-results');
+  new MutationObserver(records => { if (!records.every(r => r.type === 'childList' && inResults(r.target))) update(); }).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['required','disabled']});
   update();
 }
 setupRequiredMarks();
