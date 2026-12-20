@@ -57,8 +57,10 @@ img,video,canvas{max-width:100%;height:auto}
 .login-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 #password-reset{display:inline-block;margin:12px 0;color:var(--tx);text-underline-offset:.18em}
 #login-status:empty{display:none}
+/* Gestorant 0.120.16 (Joan, iPad): en sortir d'un camp, Safari feia grossos els textos llargs (ajust automàtic de la lletra).
+   A totes les mides, la lletra sempre de la mida que diu el CSS. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 @media(max-width:480px){
-  html{-webkit-text-size-adjust:100%}
   button,.button{touch-action:manipulation}
 }
 /* Requadre principal de cada pantalla */
